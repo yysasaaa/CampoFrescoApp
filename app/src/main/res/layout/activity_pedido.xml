@@ -3,10 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EEF5EE"
+    android:background="#F0FBF9"
     android:padding="18dp">
 
-    <!-- Encabezado superior -->
     <TextView
         android:id="@+id/tvTituloPedido"
         android:layout_width="wrap_content"
@@ -14,7 +13,7 @@
         android:text="Armar tu Pedido"
         android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#1B5E20"
+        android:textColor="#AD1457"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -29,12 +28,12 @@
         app:layout_constraintTop_toBottomOf="@id/tvTituloPedido"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Tarjeta 1: Formulario de selección -->
+    <!-- Tarjeta 1: Formulario -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardFormulario"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="16dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="3dp"
         app:cardBackgroundColor="#FFFFFF"
@@ -46,7 +45,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="16dp">
 
             <TextView
                 android:id="@+id/tvLabelProducto"
@@ -55,13 +54,13 @@
                 android:text="PRODUCTO / OFERTA"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32" />
+                android:textColor="#555555" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="50dp"
                 android:layout_marginTop="6dp"
-                android:background="#F4F9F4"
+                android:background="#F0FBF9"
                 android:paddingHorizontal="8dp"
                 android:gravity="center_vertical">
 
@@ -77,40 +76,40 @@
                 android:text="CANTIDAD (KG O UNIDADES)"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:textColor="#2E7D32"
-                android:layout_marginTop="16dp" />
+                android:textColor="#555555"
+                android:layout_marginTop="14dp" />
 
             <EditText
                 android:id="@+id/etCantidad"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="6dp"
-                android:hint="Ej: 2"
+                android:hint="Ej: 3"
                 android:inputType="number"
-                android:background="#F4F9F4"
+                android:background="#F0FBF9"
                 android:paddingHorizontal="14dp"
                 android:textSize="16sp" />
 
             <Button
                 android:id="@+id/btnCalcular"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="14dp"
                 android:text="Actualizar Resumen"
                 android:textAllCaps="false"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:backgroundTint="#43A047"
+                android:backgroundTint="#00BFA5"
                 android:textColor="#FFFFFF" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Tarjeta 2: Boleta / Resumen con TableLayout -->
+    <!-- Tarjeta 2: Boleta (Tabla de 2 columnas + Total separado abajo) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardBoleta"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="14dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="3dp"
         app:cardBackgroundColor="#FFFFFF"
@@ -122,7 +121,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -131,7 +130,7 @@
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="#757575"
-                android:layout_marginBottom="10dp" />
+                android:layout_marginBottom="8dp" />
 
             <TableLayout
                 android:id="@+id/tlResumen"
@@ -140,58 +139,83 @@
                 android:stretchColumns="0">
 
                 <TableRow
-                    android:background="#E8F5E9"
+                    android:background="#E0F2F1"
                     android:padding="10dp">
+
                     <TextView
+                        android:layout_height="33dp"
                         android:text="Producto"
-                        android:textStyle="bold"
-                        android:textColor="#1B5E20" />
+                        android:textColor="#00897B"
+                        android:textStyle="bold" />
+
                     <TextView
-                        android:text="Cant."
-                        android:textStyle="bold"
-                        android:textColor="#1B5E20"
-                        android:paddingHorizontal="16dp" />
-                    <TextView
-                        android:text="Total"
-                        android:textStyle="bold"
-                        android:textColor="#1B5E20" />
+                        android:layout_height="35dp"
+                        android:gravity="end"
+                        android:text="Cantidad"
+                        android:textColor="#00897B"
+                        android:textStyle="bold" />
                 </TableRow>
 
-                <TableRow android:padding="12dp">
+                <TableRow android:padding="10dp">
                     <TextView
                         android:id="@+id/tvTablaProducto"
                         android:text="Sin seleccionar"
-                        android:textColor="#333333" />
+                        android:textColor="#333333"
+                        android:textSize="15sp" />
                     <TextView
                         android:id="@+id/tvTablaCantidad"
                         android:text="0"
-                        android:gravity="center"
-                        android:textColor="#333333"
-                        android:paddingHorizontal="16dp" />
-                    <TextView
-                        android:id="@+id/tvTablaTotal"
-                        android:text="$0"
-                        android:textSize="16sp"
+                        android:gravity="end"
                         android:textStyle="bold"
-                        android:textColor="#2E7D32" />
+                        android:textColor="#333333"
+                        android:textSize="15sp" />
                 </TableRow>
             </TableLayout>
+
+            <!-- Caja separada y amplia para el Total -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="#E0F2F1"
+                android:padding="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="TOTAL A PAGAR:"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="#00897B" />
+
+                <TextView
+                    android:id="@+id/tvTablaTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#00897B" />
+            </LinearLayout>
+
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Botón inferior de confirmación -->
     <Button
         android:id="@+id/btnConfirmarPedido"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="54dp"
         android:text="Confirmar Pedido e Ir al Mapa GPS"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:backgroundTint="#1B5E20"
+        android:backgroundTint="#E91E63"
         android:textColor="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>straintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F9F4"
+    android:background="#F0FBF9"
     android:padding="16dp">
 
     <TextView
@@ -13,7 +13,7 @@
         android:text="Ofertas de Hoy - Campo Fresco"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32"
+        android:textColor="#AD1457"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Oferta 1 -->
+            <!-- Oferta 1: Tomates -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -52,7 +52,7 @@
                         android:layout_width="64dp"
                         android:layout_height="64dp"
                         android:src="@android:drawable/ic_menu_gallery"
-                        android:background="#E8F5E9"
+                        android:background="#E0F2F1"
                         android:padding="8dp" />
 
                     <LinearLayout
@@ -64,7 +64,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Tomates Limachinos (1 Kg)"
+                            android:text="Tomates (1 Kg)"
                             android:textSize="17sp"
                             android:textStyle="bold" />
 
@@ -72,13 +72,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Oferta del día: $1.200 / kg"
-                            android:textColor="#2E7D32"
+                            android:textColor="#00897B"
                             android:textSize="15sp" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Oferta 2 -->
+            <!-- Oferta 2: Papas -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -97,7 +97,7 @@
                         android:layout_width="64dp"
                         android:layout_height="64dp"
                         android:src="@android:drawable/ic_menu_gallery"
-                        android:background="#E8F5E9"
+                        android:background="#E0F2F1"
                         android:padding="8dp" />
 
                     <LinearLayout
@@ -109,7 +109,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Papas Nueva Cosecha (2 Kg)"
+                            android:text="Papas (2 Kg)"
                             android:textSize="17sp"
                             android:textStyle="bold" />
 
@@ -117,13 +117,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Precio: $1.800 bolsa"
-                            android:textColor="#2E7D32"
+                            android:textColor="#00897B"
                             android:textSize="15sp" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Oferta 3 -->
+            <!-- Oferta 3: Brócoli -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -142,7 +142,97 @@
                         android:layout_width="64dp"
                         android:layout_height="64dp"
                         android:src="@android:drawable/ic_menu_gallery"
-                        android:background="#E8F5E9"
+                        android:background="#E0F2F1"
+                        android:padding="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Brocoli  (Unidad)"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Recién cosechado: $1.500 c/u"
+                            android:textColor="#00897B"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Oferta 4: Choclo -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@android:drawable/ic_menu_gallery"
+                        android:background="#E0F2F1"
+                        android:padding="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Choclo  (Unidad)"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Precio oferta: $1.000 c/u"
+                            android:textColor="#00897B"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Oferta 5: Canasta Familiar -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@android:drawable/ic_menu_gallery"
+                        android:background="#E0F2F1"
                         android:padding="8dp" />
 
                     <LinearLayout
@@ -162,7 +252,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Lechuga, zanahoria y cilantro: $3.500"
-                            android:textColor="#2E7D32"
+                            android:textColor="#00897B"
                             android:textSize="15sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -176,11 +266,11 @@
         android:layout_width="0dp"
         android:layout_height="55dp"
         android:text="Realizar Pedido"
-        android:backgroundTint="#2E7D32"
+        android:backgroundTint="#E91E63"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

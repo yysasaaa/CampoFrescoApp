@@ -8,21 +8,24 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class catalogoActivity extends AppCompatActivity {
 
+    private String usuarioActual;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_catalogo);
 
+        usuarioActual = getIntent().getStringExtra("USUARIO");
+        if (usuarioActual == null) usuarioActual = "Cliente";
+
         TextView tvBienvenida = findViewById(R.id.tvBienvenida);
+        tvBienvenida.setText("Hola " + usuarioActual + " - Ofertas de Hoy");
+
         Button btnIrPedido = findViewById(R.id.btnIrPedido);
-
-        String cliente = getIntent().getStringExtra("CLIENTE");
-        if (cliente != null) {
-            tvBienvenida.setText("Hola " + cliente + " - Ofertas de Hoy");
-        }
-
         btnIrPedido.setOnClickListener(v -> {
             Intent intent = new Intent(catalogoActivity.this, pedidoActivity.class);
-            intent.putExtra("CLIENTE", cliente);
+            intent.putExtra("USUARIO", usuarioActual);
             startActivity(intent);
         });
+    }
+}

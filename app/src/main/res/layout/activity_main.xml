@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="24dp"
-    android:background="#F4F9F4">
+    android:background="@color/fondo_menta">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -23,14 +23,14 @@
             android:text="verduleria campo fresco"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="#2E7D32"
+            android:textColor="@color/fucsia_oscuro"
             android:layout_marginBottom="8dp" />
 
         <TextView
             android:id="@+id/tvSubtitulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Inicia sesion para ver ofertas y pedir"
+            android:text="Inicia sesión para ver ofertas y pedir"
             android:textSize="15sp"
             android:textColor="#555555"
             android:layout_marginBottom="32dp" />
@@ -60,10 +60,10 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="Ingresar"
-            android:backgroundTint="#2E7D32"
-            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/fucsia_principal"
+            android:textColor="@color/white"
             android:textSize="16sp" />
 
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>aintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

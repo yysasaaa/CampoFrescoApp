@@ -10,28 +10,59 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class pedidoActivity extends AppCompatActivity {
 
     private Spinner spProductos;
     private EditText etCantidad;
     private TextView tvTablaProducto, tvTablaCantidad, tvTablaTotal;
     private DBHelper dbHelper;
+    private FirebaseFirestore dbFirestore;
+    private String usuarioActual;
 
-    private String[] productos = {
-            "Tomates Limachinos ($1.200)",
-            "Papas Nueva Cosecha ($1.800)",
+    private final String[] productos = {
+            "Tomates  ($1.200)",
+            "Papas  ($1.800)",
+            "Brócoli  ($1.500)",
+            "Choclo  ($1.000)",
+            "Beterraga Chilena ($1.100)",
+            "Habas Frescas ($1.600)",
             "Canasta Familiar Surtida ($3.500)"
     };
-    private int[] precios = {1200, 1800, 3500};
 
+    private final String[] nombresLimpios = {
+            "Tomates Limachinos",
+            "Papas Nueva Cosecha",
+            "Brócoli Fresco",
+            "Choclo Pastelero",
+            "Beterraga Chilena",
+            "Habas Frescas",
+            "Canasta Familiar Surtida"
+    };
+
+    private final int[] precios = {1200, 1800, 1500, 1000, 1100, 1600, 3500};
+
+    // Variables acumuladoras para el carrito
+    private String listaProductosTexto = "";
+    private String listaCantidadesTexto = "";
+    private String resumenParaBD = "";
+    private int cantidadTotalAcumulada = 0;
     private int totalCalculado = 0;
-    private int cantidadSeleccionada = 0;
-    private String productoSeleccionado = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pedido);
+
+        dbHelper = new DBHelper(this);
+        dbFirestore = FirebaseFirestore.getInstance();
+
+        usuarioActual = getIntent().getStringExtra("USUARIO");
+        if (usuarioActual == null) usuarioActual = "Cliente";
 
         spProductos = findViewById(R.id.spProductos);
         etCantidad = findViewById(R.id.etCantidad);
@@ -41,52 +72,76 @@ public class pedidoActivity extends AppCompatActivity {
         Button btnCalcular = findViewById(R.id.btnCalcular);
         Button btnConfirmarPedido = findViewById(R.id.btnConfirmarPedido);
 
-        dbHelper = new DBHelper(this);
-        String cliente = getIntent().getStringExtra("CLIENTE");
-        if (cliente == null) cliente = "Cliente";
-
-        // Cargar datos en el Spinner
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, productos);
         spProductos.setAdapter(adapter);
 
-        // Proceso de cálculo y actualización de TableLayout
-        btnCalcular.setOnClickListener(v -> calcularTotal());
+        int seleccion = getIntent().getIntExtra("PRODUCTO_INDEX", 0);
+        if (seleccion >= 0 && seleccion < productos.length) {
+            spProductos.setSelection(seleccion);
+        }
 
-        final String clienteFinal = cliente;
+        // Agrega cada verdura al boton resumen sin borrar las anteriores
+        btnCalcular.setOnClickListener(v -> agregarAlResumen());
+
         btnConfirmarPedido.setOnClickListener(v -> {
+            // Si aún no presionó "Actualizar Resumen", agregamos lo que tenga seleccionado en pantalla
             if (totalCalculado == 0) {
-                calcularTotal();
-                if (totalCalculado == 0) return;
+                if (!agregarAlResumen()) return;
             }
 
-            boolean guardado = dbHelper.insertarPedido(clienteFinal, productoSeleccionado, cantidadSeleccionada, totalCalculado);
-            if (guardado) {
-                Toast.makeText(this, "Pedido guardado en Base de Datos", Toast.LENGTH_SHORT).show();
+            // 1. Guardar en SQLite local
+            boolean guardadoLocal = dbHelper.insertarPedido(usuarioActual, resumenParaBD, cantidadTotalAcumulada, totalCalculado);
+
+            // 2. Guardar en Firebase Cloud Firestore
+            Map<String, Object> pedidoNube = new HashMap<>();
+            pedidoNube.put("cliente", usuarioActual);
+            pedidoNube.put("productos", resumenParaBD);
+            pedidoNube.put("cantidadTotal", cantidadTotalAcumulada);
+            pedidoNube.put("total", totalCalculado);
+            dbFirestore.collection("pedidos").add(pedidoNube);
+
+            if (guardadoLocal) {
+                Toast.makeText(this, "Pedido guardado en SQLite y Cloud Firestore", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(pedidoActivity.this, MapaRetiroActivity.class);
-                intent.putExtra("CLIENTE", clienteFinal);
+                intent.putExtra("CLIENTE", usuarioActual);
                 intent.putExtra("TOTAL", totalCalculado);
                 startActivity(intent);
             } else {
-                Toast.makeText(this, "Error al guardar pedido", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Error al guardar el pedido", Toast.LENGTH_SHORT).show();
             }
         });
     }
 
-    private void calcularTotal() {
+    private boolean agregarAlResumen() {
         String cantStr = etCantidad.getText().toString().trim();
-        if (cantStr.isEmpty()) {
-            etCantidad.setError("Ingresa una cantidad");
-            return;
+        if (cantStr.isEmpty() || Integer.parseInt(cantStr) <= 0) {
+            etCantidad.setError("Ingresa una cantidad mayor a 0");
+            return false;
         }
 
-        cantidadSeleccionada = Integer.parseInt(cantStr);
-        int posicion = spProductos.getSelectedItemPosition();
-        productoSeleccionado = productos[posicion];
-        totalCalculado = precios[posicion] * cantidadSeleccionada;
+        int pos = spProductos.getSelectedItemPosition();
+        int cant = Integer.parseInt(cantStr);
+        int subtotal = precios[pos] * cant;
 
-        // Actualizar la tabla resumen
-        tvTablaProducto.setText(productoSeleccionado.split("\\(")[0].trim());
-        tvTablaCantidad.setText(String.valueOf(cantidadSeleccionada));
+        totalCalculado += subtotal;
+        cantidadTotalAcumulada += cant;
+
+        if (listaProductosTexto.isEmpty()) {
+            listaProductosTexto = nombresLimpios[pos] + " (x" + cant + ")";
+            listaCantidadesTexto = String.valueOf(cant);
+            resumenParaBD = nombresLimpios[pos] + " x" + cant;
+        } else {
+            listaProductosTexto += "\n" + nombresLimpios[pos] + " (x" + cant + ")";
+            listaCantidadesTexto += "\n" + cant;
+            resumenParaBD += ", " + nombresLimpios[pos] + " x" + cant;
+        }
+
+        tvTablaProducto.setText(listaProductosTexto);
+        tvTablaCantidad.setText(listaCantidadesTexto);
         tvTablaTotal.setText("$" + totalCalculado);
+
+        etCantidad.setText("");
+        Toast.makeText(this, "Agregado: " + nombresLimpios[pos], Toast.LENGTH_SHORT).show();
+        return true;
     }
 }

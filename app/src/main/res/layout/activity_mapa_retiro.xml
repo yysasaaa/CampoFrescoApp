@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EEF5EE"
+    android:background="#F0FBF9"
     android:padding="16dp">
 
     <TextView
@@ -13,7 +13,7 @@
         android:text="Punto de Retiro GPS"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="#1B5E20"
+        android:textColor="#AD1457"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -43,7 +43,7 @@
                 android:text="Pedido confirmado"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:textColor="#1B5E20" />
+                android:textColor="#00897B" />
 
             <TextView
                 android:id="@+id/tvCoordenadas"
@@ -61,7 +61,7 @@
                 android:text="Sensor : Agita el teléfono para centrar tu GPS"
                 android:textSize="12sp"
                 android:textStyle="italic"
-                android:textColor="#2E7D32"
+                android:textColor="#00897B"
                 android:layout_marginTop="6dp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
@@ -93,10 +93,10 @@
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
-        android:backgroundTint="#1B5E20"
+        android:backgroundTint="#E91E63"
         android:textColor="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
