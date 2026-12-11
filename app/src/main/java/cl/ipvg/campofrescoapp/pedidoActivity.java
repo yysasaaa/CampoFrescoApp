@@ -35,10 +35,10 @@ public class pedidoActivity extends AppCompatActivity {
     };
 
     private final String[] nombresLimpios = {
-            "Tomates Limachinos",
-            "Papas Nueva Cosecha",
-            "Brócoli Fresco",
-            "Choclo Pastelero",
+            "Tomates",
+            "Papas",
+            "Brócoli",
+            "Choclo",
             "Beterraga Chilena",
             "Habas Frescas",
             "Canasta Familiar Surtida"
