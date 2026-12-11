@@ -1,24 +1,44 @@
 package cl.ipvg.campofrescoapp;
 
+import android.content.Intent;
 import android.os.Bundle;
-
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    private EditText etUsuario, etPassword;
+    private Button btnIngresar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        etUsuario = findViewById(R.id.etUsuario);
+        etPassword = findViewById(R.id.etPassword);
+        btnIngresar = findViewById(R.id.btnIngresar);
+
+        btnIngresar.setOnClickListener(v -> {
+            String usuario = etUsuario.getText().toString().trim();
+            String password = etPassword.getText().toString().trim();
+
+            if (usuario.isEmpty()) {
+                etUsuario.setError("Ingresa tu usuario");
+                return;
+            }
+            if (password.length() < 4) {
+                etPassword.setError("Mínimo 4 caracteres");
+                return;
+            }
+
+            Toast.makeText(this, "Bienvenido a Campo Fresco, " + usuario, Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, catalogoActivity.class);
+            intent.putExtra("CLIENTE", usuario);
+            startActivity(intent);
+            finish();
         });
     }
 }
