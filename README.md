@@ -13,4 +13,4 @@ Aplicación móvil en Android desarrollada en Java para gestionar pedidos de fru
 * Java & Android Studio
 * SQLite (Base de datos local)
 * Firebase Cloud Firestore (Base de datos en la nube)
-* Google Maps / GPS
+* OpenStreetMap / GPS y sensores del dispositivo
