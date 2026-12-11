@@ -22,8 +22,16 @@ public class catalogoActivity extends AppCompatActivity {
         tvBienvenida.setText("Hola " + usuarioActual + " - Ofertas de Hoy");
 
         Button btnIrPedido = findViewById(R.id.btnIrPedido);
+        Button btnVerHistorial = findViewById(R.id.btnVerHistorial);
+
         btnIrPedido.setOnClickListener(v -> {
             Intent intent = new Intent(catalogoActivity.this, pedidoActivity.class);
+            intent.putExtra("USUARIO", usuarioActual);
+            startActivity(intent);
+        });
+
+        btnVerHistorial.setOnClickListener(v -> {
+            Intent intent = new Intent(catalogoActivity.this, HistorialActivity.class);
             intent.putExtra("USUARIO", usuarioActual);
             startActivity(intent);
         });
